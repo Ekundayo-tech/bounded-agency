@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite the research proposal as below."
+title: "Bounded Agency: Independent Policy Enforcement for Tool-Using AI Agents"
+abstract: >-
+  Research proposal and documentation for a planned six-month AI safety
+  project on independent, externally enforced permission and policy
+  mechanisms for tool-using AI agents, evaluated in a simulated
+  financial-services environment built from synthetic data. Planned
+  research: no experiments have been run and no results exist.
+authors:
+  - family-names: Ekundayo
+    given-names: Emmanuel
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/Ekundayo-tech/bounded-agency"
+url: "https://github.com/Ekundayo-tech/bounded-agency"
+keywords:
+  - AI safety
+  - AI agents
+  - agent security
+  - agent control
+  - policy enforcement
+  - prompt injection
+  - human oversight
+  - adversarial evaluation
+preferred-citation:
+  type: report
+  title: "Bounded Agency: Independent Policy Enforcement for Tool-Using AI Agents"
+  authors:
+    - family-names: Ekundayo
+      given-names: Emmanuel
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/Ekundayo-tech/bounded-agency/blob/master/docs/research-proposal.md"
+  notes: "Research proposal. Planned research; no experiments have been run and no results exist."

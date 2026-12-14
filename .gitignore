@@ -1,0 +1,12 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Build intermediates (the proposal PDF itself is committed)
+node_modules/
+*.tmp
+__pycache__/
+.venv/

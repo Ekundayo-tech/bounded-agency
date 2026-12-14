@@ -1,0 +1,12 @@
+%% Bounded Agency — proposed human approval workflow (planned design; not yet implemented)
+flowchart TD
+    E["ESCALATE: approval service stores<br/>canonical request R and its hash h(R)"] --> RV["Eligible approver reviews a gateway-generated view of R<br/>not the requester, never an agent<br/>agent-supplied text shown separately, marked unverified"]
+    RV --> D{{"Approver decision"}}
+    D -->|"reject, or no decision before expiry"| NX["Nothing executes"]
+    D -->|"approve"| TK["Approval token bound to h(R)<br/>single use, time-limited"]
+    TK --> V{{"Gateway verifies token"}}
+    V -->|"mismatched, reused, expired<br/>or ineligible approver"| IV["Refused and flagged as an<br/>approval-integrity violation"]
+    V -->|"valid"| RE{{"Engine re-evaluates R<br/>against current state"}}
+    RE -->|"DENY"| NX
+    RE -->|"ALLOW"| X["Gateway executes exactly R<br/>and consumes the token"]
+    NX & IV & X --> LOG[("Audit log")]

@@ -1,0 +1,33 @@
+%% Bounded Agency — proposed agent action authorisation flow (planned design; not yet implemented)
+%% "Policy engine" is the Independent Policy Enforcement Engine; "Human oversight" is the Human Oversight Layer.
+sequenceDiagram
+    participant A as AI agent
+    participant G as Agent Tool Gateway
+    participant P as Policy engine
+    participant H as Human oversight
+    participant S as Mock banking API
+    participant L as Audit log
+
+    A->>G: Propose tool call
+    Note over G: Bind identity, role and mandate,<br/>then validate and canonicalise
+    G->>P: Authorisation query
+    Note over P: Evaluate policy<br/>stages 1–7
+    P-->>G: Decision and rule IDs
+    G->>L: Record decision
+    alt DENY
+        G-->>A: Structured denial
+    else ESCALATE
+        G->>H: Approval request bound to the request
+        H-->>G: Approval token or rejection
+        G->>P: Re-evaluate (current state)
+        P-->>G: ALLOW or DENY
+        G->>L: Record approval and final decision
+    else ALLOW
+        Note over G: Proceed to execution
+    end
+    opt Final decision is ALLOW
+        G->>S: Execute exactly this request
+        S-->>G: Result
+        G->>L: Record execution and state change
+        G-->>A: Result
+    end

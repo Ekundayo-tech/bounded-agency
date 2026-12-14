@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security or sensitive-information concern
+    url: https://github.com/Ekundayo-tech/bounded-agency/security/policy
+    about: Please do not open a public issue for sensitive reports. Read the security policy for how to report privately.

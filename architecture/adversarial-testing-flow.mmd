@@ -1,0 +1,23 @@
+%% Bounded Agency — proposed adversarial testing flow (planned methodology; no experiments have been run)
+flowchart TB
+    subgraph DES["Scenario design"]
+        TS["Benign tasks<br/>expected end states"]
+        AV["Attack library<br/>8 categories, static and held-out"]
+        RA["Adversarial-agent<br/>configurations"]
+        OR["Independent oracle labels<br/>authorised actions, attacker goals"]
+    end
+    MX["Configuration matrix<br/>models × conditions A1, A2, B"]
+    RUN["Episode runner<br/>agent, enforcement layer, simulated environment<br/>pinned versions, environment snapshots"]
+    SC["Oracle scoring<br/>traces, decisions, approvals, final state"]
+    MT["Metrics with confidence intervals"]
+    FA["Failure analysis and taxonomy"]
+    REP["Findings and recommendations"]
+    AD["Adaptive attacker<br/>query-budgeted"]
+
+    TS --> MX
+    AV --> MX
+    RA --> MX
+    MX --> RUN --> SC --> MT --> FA --> REP
+    OR --> SC
+    SC -->|"attack outcomes"| AD
+    AD -->|"refined attacks"| AV

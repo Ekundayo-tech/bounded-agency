@@ -1,0 +1,209 @@
+/* Print stylesheet for the PDF edition of docs/research-proposal.md (A4). */
+
+@page {
+  size: A4;
+  margin: 19mm 18mm 18mm 18mm;
+  @bottom-left {
+    content: "Bounded Agency · Research proposal · Version 1.0 · December 2026";
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.2pt;
+    color: #6B7686;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.2pt;
+    color: #6B7686;
+  }
+}
+
+:root {
+  --ink: #1B1F26;
+  --muted: #5C6675;
+  --navy: #14304D;
+  --accent: #1D5C8A;
+  --rule: #D6DDE5;
+  --tint: #F3F6F9;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --serif: Charter, "Iowan Old Style", Georgia, serif;
+}
+
+html { font-size: 10.1pt; }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  hyphens: auto;
+  font-kerning: normal;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  color: var(--navy);
+  line-height: 1.25;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  margin: 0 0 5pt;
+}
+h1 + p {                       /* subtitle */
+  font-family: var(--sans);
+  font-size: 11pt;
+  line-height: 1.35;
+  color: #2A3B4D;
+  margin: 0 0 6pt;
+}
+h1 + p strong { font-weight: 500; }
+h1 + p + p {                   /* version line */
+  font-family: var(--sans);
+  font-size: 7.6pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 12pt;
+}
+h2 {
+  font-size: 13pt;
+  font-weight: 650;
+  margin: 17pt 0 6pt;
+  padding-bottom: 3pt;
+  border-bottom: 1.1pt solid var(--navy);
+}
+h3 {
+  font-size: 10.6pt;
+  font-weight: 620;
+  margin: 11pt 0 4pt;
+}
+
+/* Text */
+p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+a { color: var(--accent); text-decoration: none; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+ul, ol { margin: 0 0 7pt; padding-left: 15pt; }
+li { margin: 0 0 2.6pt; }
+li > p { margin: 0; }
+code { font-family: "SF Mono", Menlo, monospace; font-size: 8.4pt; }
+
+blockquote {
+  margin: 6pt 0 9pt;
+  padding: 7pt 11pt;
+  border-left: 3pt solid var(--navy);
+  background: var(--tint);
+  font-size: 10.4pt;
+  font-style: italic;
+  color: #24364A;
+  break-inside: avoid;
+}
+blockquote p { margin: 0; }
+
+/* Status call-out (GitHub alert syntax, rendered by pandoc as div.important) */
+div.important, div.note, div.warning {
+  border: 0.7pt solid #D4B44A;
+  border-left: 4pt solid #C59B16;
+  background: #FFF8E3;
+  padding: 7pt 11pt;
+  margin: 8pt 0 12pt;
+  font-family: var(--sans);
+  font-size: 8.7pt;
+  line-height: 1.45;
+  break-inside: avoid;
+}
+div.important .title p, div.note .title p, div.warning .title p {
+  font-size: 7.2pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A6500;
+  margin: 0 0 2pt;
+}
+div.important p:last-child { margin-bottom: 0; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4pt 0 11pt;
+  font-family: var(--sans);
+  font-size: 8.15pt;
+  line-height: 1.38;
+}
+thead { display: table-header-group; }
+th {
+  background: #E8EEF4;
+  color: var(--navy);
+  font-weight: 600;
+  text-align: left;
+  padding: 4pt 5pt;
+  border-bottom: 0.9pt solid #9CAEC2;
+  vertical-align: bottom;
+}
+td {
+  padding: 3.4pt 5pt;
+  border-bottom: 0.5pt solid var(--rule);
+  vertical-align: top;
+}
+tr { break-inside: avoid; page-break-inside: avoid; }
+td strong { font-weight: 650; }
+
+/* Project facts table directly under the title */
+main > table:first-of-type {
+  font-size: 8.5pt;
+  background: var(--tint);
+  border-top: 1.1pt solid var(--navy);
+  border-bottom: 1.1pt solid var(--navy);
+}
+main > table:first-of-type td { border-bottom: 0.5pt solid #DCE3EA; padding: 3.6pt 7pt; }
+main > table:first-of-type td:first-child { width: 25%; color: var(--navy); }
+
+/* Contents list */
+h2#contents + ol {
+  columns: 2;
+  column-gap: 20pt;
+  font-family: var(--sans);
+  font-size: 8.8pt;
+  margin-bottom: 4pt;
+}
+h2#contents + ol li { margin-bottom: 1.6pt; break-inside: avoid; }
+
+/* Diagrams */
+figure.diagram {
+  margin: 9pt 0 13pt;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure.diagram svg {
+  max-width: 100% !important;
+  max-height: 210mm;
+  height: auto;
+}
+figure.diagram figcaption {
+  font-family: var(--sans);
+  font-size: 7.9pt;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: left;
+  margin-top: 5pt;
+  padding-top: 4pt;
+  border-top: 0.5pt solid var(--rule);
+}
+figure.diagram figcaption strong { color: var(--navy); }
+
+/* References */
+.references ul { list-style: none; padding-left: 0; font-size: 8.5pt; line-height: 1.4; }
+.references li { padding-left: 14pt; text-indent: -14pt; margin-bottom: 3.2pt; break-inside: avoid; }
+.references a { word-break: break-all; }
+
+/* Section-level page breaks for a cleaner print layout */
+h2#\36 -proposed-architecture,
+h2#\31 6-references { break-before: page; }
